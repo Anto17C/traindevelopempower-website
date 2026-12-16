@@ -309,35 +309,52 @@
     } catch (e) { /* never affects the visitor's message */ }
   }
 
+  // Settles exactly once: 'accepted' (HTTP 200 with success:true, completed before the deadline), rejection
+  // (error) or 'unconfirmed' (deadline reached). The deadline callback settles directly; there is no polling.
+  // A response or JSON body that completes after the deadline can never produce 'accepted', even when abort is
+  // unavailable or ignored: the settled flag is checked first, and the monotonic clock is checked again in case
+  // the deadline callback itself was delayed. The single timer is cleared on every outcome.
   function sendWeb3Forms(payload) {
-    var controller = window.AbortController ? new AbortController() : null;
-    var timedOut = false;
-    var timer = window.setTimeout(function () {
-      timedOut = true;
-      if (controller) controller.abort();
-    }, TIMEOUT_MS);
-    var request = fetch(WEB3FORMS_URL, {
-      method: 'POST',
-      body: payload,
-      headers: { Accept: 'application/json' },
-      signal: controller ? controller.signal : undefined
-    }).then(function (response) {
-      if (!response.ok) throw new Error('http');
-      return response.json();
-    }).then(function (data) {
-      if (!data || data.success !== true) throw new Error('rejected');
-      return 'accepted';
-    });
-    var timeout = new Promise(function (resolve) {
-      var t = window.setInterval(function () { if (timedOut) { window.clearInterval(t); resolve('unconfirmed'); } }, 250);
-    });
-    return Promise.race([request, timeout]).then(function (outcome) {
-      window.clearTimeout(timer);
-      return outcome;
-    }, function (err) {
-      window.clearTimeout(timer);
-      if (timedOut) return 'unconfirmed';
-      throw err;
+    return new Promise(function (resolve, reject) {
+      var settled = false;
+      var now = function () { return window.performance && performance.now ? performance.now() : Date.now(); };
+      var deadline = now() + TIMEOUT_MS;
+      var controller = window.AbortController ? new AbortController() : null;
+      var timer = window.setTimeout(function () { settle('unconfirmed'); }, TIMEOUT_MS);
+
+      function settle(outcome, err) {
+        if (settled) return;
+        settled = true;
+        if (timer !== null) { window.clearTimeout(timer); timer = null; }
+        if (outcome === 'accepted' && now() >= deadline) outcome = 'unconfirmed';
+        if (outcome === 'unconfirmed' && controller) { try { controller.abort(); } catch (e) { /* ignore */ } }
+        if (outcome === 'error') reject(err || new Error('rejected'));
+        else resolve(outcome);
+      }
+
+      var request;
+      try {
+        request = fetch(WEB3FORMS_URL, {
+          method: 'POST',
+          body: payload,
+          headers: { Accept: 'application/json' },
+          signal: controller ? controller.signal : undefined
+        });
+      } catch (e) {
+        settle('error', e);
+        return;
+      }
+      request.then(function (response) {
+        if (settled) return null;
+        if (!response.ok) throw new Error('http');
+        return response.json();
+      }).then(function (data) {
+        if (settled) return;
+        if (!data || data.success !== true) throw new Error('rejected');
+        settle('accepted');
+      }).catch(function (err) {
+        settle(now() >= deadline ? 'unconfirmed' : 'error', err);
+      });
     });
   }
 
