@@ -3,8 +3,7 @@
    - The form has no action and its submit button is disabled in the markup, so nothing can
      post natively without this script. The button is enabled only after the handler is bound.
    - Web3Forms is the only request the visitor's message waits for, with a 15 s timeout.
-   - The CRM WebToLead request is sent once per reference, never awaited, and its outcome is
-     never claimed (no-cors responses are opaque).
+   - WebToLead removed: Web3Forms is the only destination. No CRM request, field or token.
    - proposal_form_submit is pushed once per reference, only when Web3Forms confirms acceptance.
    - Live requests only from the production host. Other hosts run a dry run. */
 (function () {
@@ -15,16 +14,6 @@
 
   var WEB3FORMS_URL = 'https://api.web3forms.com/submit';
   var WEB3FORMS_KEY = 'bcee330f-6626-42e0-a695-cfc1df761558';
-  var CRM_URL = 'https://crm.zoho.com/crm/WebToLeadForm';
-  var CRM_FIELDS = [
-    ['xnQsjsdp', 'fcb43f85aa3ddd0e7dae5f69e406face942acd394c05c0ec041238eccc129561'],
-    ['xmIwtLD', 'a0bae79eee9736b9e9c72e2665665cdaffde988b9aacdf8cb69c3b9ada7bd85bbe8ef4d325687be7aab671f8ac2e65ef'],
-    ['actionType', 'TGVhZHM='],
-    ['returnURL', 'null'],
-    ['LEADCF5', 'Request a Proposal'],
-    ['Lead Source', 'Inquiry Form'],
-    ['Lead Status', 'New']
-  ];
   var TIMEOUT_MS = 15000;
   var FALLBACK_EMAIL = 'iht@traindevelopempower.com';
   var DEFAULT_BUTTON_TEXT = 'Submit Training Request';
@@ -40,11 +29,9 @@
   var courseInterestField = document.getElementById('courseInterest');
   var courseOptions = document.getElementById('courseInterestOptions');
   var courseOtherField = document.getElementById('courseInterestOther');
-  var gadField = document.getElementById('zc_gad');
   var successText = success ? success.textContent : '';
 
   var reference = '';          // reused for retries until a confirmed acceptance
-  var crmSentFor = '';         // reference the CRM request was already sent for
   var eventSentFor = '';       // reference proposal_form_submit was already pushed for
   var inFlight = false;
 
@@ -274,41 +261,6 @@
     return payload;
   }
 
-  // CRM WebToLead field names, in the same order the previous handler sent them (FormData of the old markup,
-  // minus the Web3Forms fields). The visible controls now have neutral names; this table maps them.
-  var CRM_VISIBLE = [
-    ['aG9uZXlwb3Q', 'website'], ['First Name', 'firstName'], ['Last Name', 'lastName'], ['Company', 'organization'],
-    ['Email', 'email'], ['Mobile', 'mobile'], ['Description', 'message'], ['Designation', 'jobTitle'], ['Phone', 'phone'],
-    ['LEADCF6', 'category'], ['LEADCF4', 'courseInterest'], ['LEADCF52', 'participants'], ['LEADCF7', 'deliveryMethod'],
-    ['LEADCF1', 'trainingLocation'], ['LEADCF2', 'trainingTimeframe']
-  ];
-
-  function buildCrmPayload(ref) {
-    var visible = new FormData(form);
-    var crm = new FormData();
-    crm.append(CRM_FIELDS[0][0], CRM_FIELDS[0][1]);
-    crm.append('zc_gad', gadField ? gadField.value : '');
-    for (var i = 1; i < CRM_FIELDS.length; i++) {
-      if (CRM_FIELDS[i][0] === 'LEADCF5') crm.append('LEADCF3', window.location.href);
-      crm.append(CRM_FIELDS[i][0], CRM_FIELDS[i][1]);
-    }
-    CRM_VISIBLE.forEach(function (pair) {
-      var value = visible.has(pair[1]) ? String(visible.get(pair[1])) : '';
-      if (pair[0] === 'Description') value += '\n\nReference: ' + ref;
-      crm.append(pair[0], value);
-    });
-    return crm;
-  }
-
-  function sendCrmOnce(ref) {
-    if (crmSentFor === ref) return;
-    crmSentFor = ref;
-    try {
-      fetch(CRM_URL, { method: 'POST', body: buildCrmPayload(ref), mode: 'no-cors', cache: 'no-cache' })
-        .catch(function () { return null; });
-    } catch (e) { /* never affects the visitor's message */ }
-  }
-
   // Settles exactly once: 'accepted' (HTTP 200 with success:true, completed before the deadline), rejection
   // (error) or 'unconfirmed' (deadline reached). The deadline callback settles directly; there is no polling.
   // A response or JSON body that completes after the deadline can never produce 'accepted', even when abort is
@@ -395,7 +347,6 @@
     btn.disabled = true;
     btn.textContent = 'Sending...';
     var payload = buildWeb3FormsPayload(new FormData(form), ref);
-    sendCrmOnce(ref);
 
     sendWeb3Forms(payload).then(function (outcome) {
       if (outcome === 'accepted') {
