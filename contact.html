@@ -156,7 +156,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h1>Let's Discuss Your Training Requirements.</h1>
         <p>Whether you're looking to develop leadership capability, improve operational performance, or explore customized in-house training solutions, our team is ready to help.</p>
         <div class="page-hero-btns">
-          <a href="#proposal" class="hero-btn hero-btn-primary">
+          <a href="#proposalRequestForm" class="hero-btn hero-btn-primary">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             Request Proposal
           </a>
@@ -182,51 +182,41 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="section-label"><span>Request a Proposal</span></div>
         <h2 style="margin:10px 0 8px;">Tell Us About Your Training Needs</h2>
         <p style="color:var(--muted); font-size:.9rem; margin-bottom:28px;">Fill in the form below and our team will get back to you to discuss a customized in-house training solution for your organization.</p>
-        <form id="proposalForm" class="form-card" action="https://api.web3forms.com/submit" method="post" accept-charset="UTF-8">
-          <input type="hidden" name="access_key" value="bcee330f-6626-42e0-a695-cfc1df761558">
-          <input type="hidden" name="subject" value="New Training Proposal Request - Train Develop Empower">
-          <input type="hidden" name="from_name" value="Train Develop Empower Website">
-          <input type="hidden" name="xnQsjsdp" value="fcb43f85aa3ddd0e7dae5f69e406face942acd394c05c0ec041238eccc129561">
-          <input type="hidden" name="zc_gad" id="zc_gad" value="">
-          <input type="hidden" name="xmIwtLD" value="a0bae79eee9736b9e9c72e2665665cdaffde988b9aacdf8cb69c3b9ada7bd85bbe8ef4d325687be7aab671f8ac2e65ef">
-          <input type="hidden" name="actionType" value="TGVhZHM=">
-          <input type="hidden" name="returnURL" value="null">
-          <input type="hidden" name="LEADCF3" value="https://traindevelopempower.com/contact">
-          <input type="hidden" name="LEADCF5" value="Request a Proposal">
-          <input type="hidden" name="Lead Source" value="Inquiry Form">
-          <input type="hidden" name="Lead Status" value="New">
+        <form id="proposalRequestForm" class="form-card" accept-charset="UTF-8">
+          <input type="hidden" id="zc_gad" value="">
+          <p id="proposalFormFallback" class="form-status-note">This form needs JavaScript to send. If the Submit button stays unavailable, please email us at <a href="mailto:iht@traindevelopempower.com">iht@traindevelopempower.com</a>.</p>
           <div id="formSuccess" class="form-success" role="status" aria-live="polite">Thank you! Your training request has been sent. We'll be in touch shortly.</div>
           <div id="formError" class="form-error" role="alert" aria-live="assertive"></div>
           <div class="form-honeypot" aria-hidden="true">
-            <label for="website">Leave this field empty</label><input type="text" id="website" name="aG9uZXlwb3Q" tabindex="-1" autocomplete="off" value="">
+            <label for="website">Leave this field empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off" value="">
           </div>
           <div class="form-row">
             <div class="form-group">
               <label class="form-label" for="firstName">First Name *</label>
-              <input type="text" id="firstName" name="First Name" class="form-input" placeholder="Your first name" autocomplete="given-name" maxlength="40" required>
+              <input type="text" id="firstName" name="firstName" class="form-input" placeholder="Your first name" autocomplete="given-name" maxlength="40" required>
             </div>
             <div class="form-group">
               <label class="form-label" for="lastName">Last Name *</label>
-              <input type="text" id="lastName" name="Last Name" class="form-input" placeholder="Your last name" autocomplete="family-name" maxlength="80" required>
+              <input type="text" id="lastName" name="lastName" class="form-input" placeholder="Your last name" autocomplete="family-name" maxlength="80" required>
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
               <label class="form-label" for="organization">Organization *</label>
-              <input type="text" id="organization" name="Company" class="form-input" placeholder="Your company name" autocomplete="organization" maxlength="200" required>
+              <input type="text" id="organization" name="organization" class="form-input" placeholder="Your company name" autocomplete="organization" maxlength="200" required>
             </div>
             <div class="form-group">
               <label class="form-label" for="email">Work Email *</label>
-              <input type="email" id="email" name="Email" class="form-input" placeholder="you@company.com" autocomplete="email" maxlength="100" required>
+              <input type="email" id="email" name="email" class="form-input" placeholder="you@company.com" autocomplete="email" maxlength="100" required>
             </div>
           </div>
           <div class="form-group">
               <label class="form-label" for="mobile">Mobile / WhatsApp (optional)</label>
-              <input type="tel" id="mobile" name="Mobile" class="form-input" placeholder="Best number to reach you" autocomplete="tel" maxlength="30">
+              <input type="tel" id="mobile" name="mobile" class="form-input" placeholder="Best number to reach you" autocomplete="tel" maxlength="30">
             </div>
           <div class="form-group">
             <label class="form-label" for="message">Training Requirements &amp; Message *</label>
-            <textarea id="message" name="Description" class="form-textarea" placeholder="Which training do you need, and for how many people? Any timeline or objectives are helpful." maxlength="5000" required></textarea>
+            <textarea id="message" name="message" class="form-textarea" placeholder="Which training do you need, and for how many people? Any timeline or objectives are helpful." maxlength="5000" required></textarea>
           </div>
           <details class="form-more">
             <summary>Add more details (optional)</summary>
@@ -234,16 +224,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="form-row">
             <div class="form-group">
             <label class="form-label" for="jobTitle">Job Title</label>
-            <input type="text" id="jobTitle" name="Designation" class="form-input" placeholder="e.g. HR Manager, Training Director" autocomplete="organization-title" maxlength="100">
+            <input type="text" id="jobTitle" name="jobTitle" class="form-input" placeholder="e.g. HR Manager, Training Director" autocomplete="organization-title" maxlength="100">
           </div>
             <div class="form-group">
               <label class="form-label" for="phone">Office Phone</label>
-              <input type="tel" id="phone" name="Phone" class="form-input" placeholder="+1 234 567 8900" autocomplete="tel" maxlength="30">
+              <input type="tel" id="phone" name="phone" class="form-input" placeholder="+1 234 567 8900" autocomplete="tel" maxlength="30">
             </div>
           </div>
           <div class="form-group">
             <label class="form-label" for="category">Training Category of Interest</label>
-            <select id="category" name="LEADCF6" class="form-select">
+            <select id="category" name="category" class="form-select">
               <option value="-None-">Select a category...</option>
               <option value="Leadership &amp; Management">Leadership &amp; Management</option>
               <option value="Procurement &amp; Contracts">Procurement &amp; Contracts</option>
@@ -258,7 +248,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
           <div class="form-group">
             <label class="form-label" for="courseInterest">Course / Programme Interest</label>
-            <input type="hidden" id="courseInterest" name="LEADCF4" value="">
+            <input type="hidden" id="courseInterest" name="courseInterest" value="">
             <div id="courseInterestOptions" class="course-interest-options" aria-live="polite">
               <p class="course-interest-placeholder">Select a category above to choose one or more courses.</p>
             </div>
@@ -267,11 +257,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="form-row">
             <div class="form-group">
               <label class="form-label" for="participants">Estimated Participants</label>
-              <input type="number" id="participants" name="LEADCF52" class="form-input" placeholder="e.g. 15" min="1" max="99999">
+              <input type="number" id="participants" name="participants" class="form-input" placeholder="e.g. 15" min="1" max="99999">
             </div>
             <div class="form-group">
               <label class="form-label" for="deliveryMethod">Preferred Delivery Method</label>
-              <select id="deliveryMethod" name="LEADCF7" class="form-select">
+              <select id="deliveryMethod" name="deliveryMethod" class="form-select">
                 <option value="-None-">Select delivery method...</option>
                 <option value="On-Site / In-Person">On-Site / In-Person</option>
                 <option value="Virtual / Online">Virtual / Online</option>
@@ -283,16 +273,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="form-row">
             <div class="form-group">
               <label class="form-label" for="trainingLocation">Preferred Training Location</label>
-              <input type="text" id="trainingLocation" name="LEADCF1" class="form-input" placeholder="City, country, or online" maxlength="255">
+              <input type="text" id="trainingLocation" name="trainingLocation" class="form-input" placeholder="City, country, or online" maxlength="255">
             </div>
             <div class="form-group">
               <label class="form-label" for="trainingTimeframe">Preferred Training Date / Timeframe</label>
-              <input type="text" id="trainingTimeframe" name="LEADCF2" class="form-input" placeholder="e.g. Q3, September, flexible" maxlength="255">
+              <input type="text" id="trainingTimeframe" name="trainingTimeframe" class="form-input" placeholder="e.g. Q3, September, flexible" maxlength="255">
             </div>
           </div>
             </div>
           </details>
-          <button type="submit" class="form-submit">Submit Training Request</button>
+          <button type="submit" class="form-submit" disabled>Submit Training Request</button>
           <p class="form-status-note">Your information is used only to respond to this enquiry and prepare the requested training proposal. By submitting this form, you agree to our <a href="/privacy-policy">Privacy Policy</a>.</p>
         </form>
       </div>
@@ -374,7 +364,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p>Contact Train Develop Empower today to discuss customized in-house training solutions for your organization.</p>
       </div>
       <div class="cta-right">
-        <a href="#proposalForm" class="cta-pill cta-pill-gold">
+        <a href="#proposalRequestForm" class="cta-pill cta-pill-gold">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="15" height="15"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
           Request Proposal
         </a>
@@ -453,5 +443,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </footer>
 
 <script src="../js/main.js?v=20261112-nav-current"></script>
+<script src="../js/proposal-form-20261216.js"></script>
 </body>
 </html>
